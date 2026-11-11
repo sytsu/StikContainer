@@ -481,6 +481,16 @@ extension LCAppListViewController {
     }
 
     func jitLaunch(withPID pid: Int, withScript script: String? = nil, appName: String) async {
+        if LCBuiltInJIT.isSelected {
+            // multitask: the app runs in LiveProcess, so the helper targets that pid from here
+            LCSharedUtils.startBuiltInJIT(forPID: Int32(pid), scriptBase64: script) { [weak self] error in
+                guard let error else { return }
+                Task { @MainActor in
+                    self?.showError("Built-in JIT failed: \(error)")
+                }
+            }
+            return
+        }
         await MainActor.run {
             let encodedData = script?.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)
 

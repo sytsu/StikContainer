@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 
 extension LCAppListViewController: UIDocumentPickerDelegate, UIAdaptivePresentationControllerDelegate {
-    func launch(_ model: LCAppModel, multitask: Bool? = nil) {
+    func launch(_ model: LCAppModel, multitask: Bool? = nil, forceJIT: Bool? = nil) {
         guard !model.isAppRunning, !model.isSigningInProgress else { return }
         navigationItem.searchController?.searchBar.resignFirstResponder()
         Task {
@@ -11,7 +11,7 @@ extension LCAppListViewController: UIDocumentPickerDelegate, UIAdaptivePresentat
                     guard try await LCUtils.authenticateUser() else { return }
                 }
                 // runApp also brings an existing multitask window to the front.
-                try await model.runApp(multitask: multitask)
+                try await model.runApp(multitask: multitask, forceJIT: forceJIT)
             } catch {
                 showError(error.localizedDescription)
             }
@@ -51,6 +51,16 @@ extension LCAppListViewController: UIDocumentPickerDelegate, UIAdaptivePresentat
                 image: UIImage(systemName: shouldLaunchInMultitaskMode ? "play.fill" : "macwindow.badge.plus")
             ) { [weak self] _ in
                 self?.launch(model, multitask: !shouldLaunchInMultitaskMode)
+            })
+        }
+
+        // One-off JIT launch, whatever the app's own "Launch with JIT" setting says
+        if LCBuiltInJIT.isSelected {
+            sectionChildren.append(UIAction(
+                title: "Launch with JIT",
+                image: UIImage(systemName: "bolt.fill")
+            ) { [weak self] _ in
+                self?.launch(model, forceJIT: true)
             })
         }
 

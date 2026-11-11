@@ -100,6 +100,12 @@ extension LCAppListViewController {
     }
 
     func jitLaunch(withScript script: String, appName: String, classicMode: UInt) async {
+        if LCBuiltInJIT.isSelected {
+            // LiveContainer relaunches into the app and enables JIT for itself there (LCBootstrap.m)
+            LCBuiltInJIT.requestForNextLaunch(scriptBase64: script)
+            LCSharedUtils.launchToGuestApp(withClassicMode: classicMode)
+            return
+        }
         let presenter = promptPresenter
         guard presenter.viewIfLoaded?.window != nil, presenter.presentedViewController == nil else { return }
         let log = LCJITLogController()
