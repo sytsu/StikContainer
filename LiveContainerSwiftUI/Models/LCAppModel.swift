@@ -56,6 +56,11 @@ public class LCAppModel: NSObject, ObservableObject {
             appInfo.doSymlinkInbox = uiDoSymlinkInbox
         }
     }
+    @Published dynamic var uiKeepOnRestore : Bool {
+        didSet {
+            appInfo.keepOnRestore = uiKeepOnRestore
+        }
+    }
     @Published dynamic var uiUseLCBundleId : Bool {
         didSet {
             appInfo.doUseLCBundleId = uiUseLCBundleId
@@ -194,6 +199,7 @@ public class LCAppModel: NSObject, ObservableObject {
         self.uiContainers = appInfo.containers
         self.uiTweakFolder = appInfo.tweakFolder
         self.uiDoSymlinkInbox = appInfo.doSymlinkInbox
+        self.uiKeepOnRestore = appInfo.keepOnRestore
         self.uiOrientationLock = appInfo.orientationLock
         self.uiIsMultitaskModeSpecificed = appInfo.multitaskSpecified
         self.uiUseLCBundleId = appInfo.doUseLCBundleId
@@ -569,6 +575,7 @@ public class LCAppModel: NSObject, ObservableObject {
         
         toAppInfo.spoofSDKVersion = fromApp.appInfo.spoofSDKVersion
         toAppInfo.doSymlinkInbox = fromApp.appInfo.doSymlinkInbox
+        toAppInfo.keepOnRestore = fromApp.appInfo.keepOnRestore
 
         toAppInfo.remark = fromApp.appInfo.remark
         toAppInfo.selected32BitEmulator = fromApp.appInfo.selected32BitEmulator
