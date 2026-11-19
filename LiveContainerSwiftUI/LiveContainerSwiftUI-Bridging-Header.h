@@ -11,6 +11,7 @@
 #include "Utilities/LCUtils.h"
 #include "Utilities/LCUITweakHelper.h"
 #include "Utilities/unarchive.h"
+#include "Utilities/LCIPAExport.h"
 #include "MultitaskSupport/AppSceneViewController.h"
 #include "MultitaskSupport/DecoratedAppSceneViewController.h"
 #include "MultitaskSupport/LCStatusBarManager.h"
