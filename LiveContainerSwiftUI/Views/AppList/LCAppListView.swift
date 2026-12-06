@@ -40,6 +40,7 @@ struct LCAppListView : View, LCAppBannerDelegate, LCAppModelDelegate {
     @State var didAppear = false
     // ipa choosing stuff
     @State var choosingIPA = false
+    @State var tweakSideloadPresented = false
     @State var errorShow = false
     @State var errorInfo = ""
     
@@ -224,6 +225,10 @@ struct LCAppListView : View, LCAppBannerDelegate, LCAppModelDelegate {
                                 Button("lc.appList.installFromUrl".loc, systemImage: "link.badge.plus", action: {
                                     Task{ await startInstallFromUrl() }
                                 })
+                                Divider()
+                                Button("lc.appList.sideloadWithTweaks".loc, systemImage: "wand.and.stars", action: {
+                                    tweakSideloadPresented = true
+                                })
                             } label: {
                                 Label("add", systemImage: "plus")
                             }
@@ -394,6 +399,9 @@ struct LCAppListView : View, LCAppBannerDelegate, LCAppModelDelegate {
         }
         .sheet(isPresented: $customSortViewPresent) {
             LCCustomSortView()
+        }
+        .sheet(isPresented: $tweakSideloadPresented) {
+            LCTweakSideloadView(isPresented: $tweakSideloadPresented, appModelDelegate: self)
         }
         .onAppear() {
             if !isViewAppeared {

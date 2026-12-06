@@ -4754,6 +4754,17 @@
         }
       }
     },
+    "lc.appList.sideloadWithTweaks" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sideload with Tweaks"
+          }
+        }
+      }
+    },
     "lc.appList.signSuccessWithError" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -31926,6 +31937,292 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "補丁"
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.addFiles" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add .dylib or .framework"
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.addFromLC" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add from LiveContainer Tweaks"
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.app" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App"
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.build" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inject Tweaks"
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.building" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Injecting tweaks…"
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.chooseIpa" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose .ipa"
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.duplicate %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ was added twice; it's injected once."
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.encryptedError" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This app is encrypted. Use a decrypted .ipa."
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.extractError" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't extract the .ipa."
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.footer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The tweaks are copied into the app and loaded when it starts. Tweaks that use Cydia Substrate get the ElleKit that comes with LiveContainer. The app is installed as a real app by SideStore, signed with your Apple ID, so the .ipa must be decrypted."
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.fromFiles" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From Files"
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.fromLCFolder %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LiveContainer tweak folder \"%@\""
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.globalTweaks" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Global Tweaks"
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.installWithSideStore" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install with SideStore"
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.missingDependency %@ %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ needs %2$@, which isn't in the app or in the tweaks you added. Add it, or %1$@ won't load."
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.noAppError" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There's no app in this .ipa."
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.noSubstrate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A tweak needs Cydia Substrate, but LiveContainer's ElleKit wasn't found. Add CydiaSubstrate.framework as a tweak."
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.notMachOError %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ isn't an arm64 dylib or framework."
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.noTweaks" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No tweaks added"
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.noTweaksFound" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There are no enabled tweaks there."
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.ready" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ready"
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.share" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share .ipa"
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.substrateAdded" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Added ElleKit (Cydia Substrate) for the tweaks that need it."
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sideload with Tweaks"
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.tweaks" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tweaks"
+          }
+        }
+      }
+    },
+    "lc.tweakSideload.warnings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warnings"
           }
         }
       }
