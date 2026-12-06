@@ -205,7 +205,12 @@ final class LCAppListViewController: UIViewController, LCAppModelDelegate, UISea
                     },
                     UIAction(title: "lc.appList.installFromUrl".loc, image: UIImage(systemName: "link.badge.plus")) { [weak self] _ in
                         Task { await self?.startInstallFromUrl() }
-                    }
+                    },
+                    UIMenu(options: .displayInline, children: [
+                        UIAction(title: "lc.appList.sideloadWithTweaks".loc, image: UIImage(systemName: "wand.and.stars")) { [weak self] _ in
+                            self?.showTweakSideload()
+                        }
+                    ])
                 ])
                 left.append(UIBarButtonItem(systemItem: .add, menu: menu))
             }

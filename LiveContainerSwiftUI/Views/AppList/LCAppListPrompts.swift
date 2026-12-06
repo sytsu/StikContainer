@@ -13,6 +13,18 @@ extension LCAppListViewController {
         promptPresenter.present(UIHostingController(rootView: help), animated: true)
     }
 
+    func showTweakSideload() {
+        weak var host: UIViewController?
+        let presented = Binding(get: { true }, set: { value in
+            if !value { host?.dismiss(animated: true) }
+        })
+        let sideload = LCTweakSideloadView(isPresented: presented, appModelDelegate: self)
+            .environmentObject(sharedModel)
+        let controller = UIHostingController(rootView: sideload)
+        host = controller
+        promptPresenter.present(controller, animated: true)
+    }
+
     func installMdm(data: Data) {
         guard let url = URL(string: "data:application/x-apple-aspen-config;base64,\(data.base64EncodedString())") else { return }
         promptPresenter.present(SFSafariViewController(url: url), animated: true)
